@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#e1f5fe"/>
+  </linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#cfe9ff"/><stop offset="1" stop-color="#6fa8dc"/>
+  </linearGradient>
+  <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#0277bd"/>
+  </linearGradient>
+</defs><rect width="600" height="300" fill="url(#sky)"/><circle cx="480" cy="70" r="34" fill="#fff59d"/><rect x="0" y="120" width="600" height="70" fill="url(#sea)"/><path d="M10 140 q15 -8 30 0" stroke="#e1f5fe" stroke-width="3" fill="none"/><path d="M70 162 q15 -8 30 0" stroke="#e1f5fe" stroke-width="3" fill="none"/><path d="M130 140 q15 -8 30 0" stroke="#e1f5fe" stroke-width="3" fill="none"/><path d="M190 162 q15 -8 30 0" stroke="#e1f5fe" stroke-width="3" fill="none"/><path d="M250 140 q15 -8 30 0" stroke="#e1f5fe" stroke-width="3" fill="none"/><path d="M310 162 q15 -8 30 0" stroke="#e1f5fe" stroke-width="3" fill="none"/><path d="M370 140 q15 -8 30 0" stroke="#e1f5fe" stroke-width="3" fill="none"/><path d="M430 162 q15 -8 30 0" stroke="#e1f5fe" stroke-width="3" fill="none"/><path d="M490 140 q15 -8 30 0" stroke="#e1f5fe" stroke-width="3" fill="none"/><path d="M550 162 q15 -8 30 0" stroke="#e1f5fe" stroke-width="3" fill="none"/><rect x="0" y="186" width="600" height="30" fill="#ffe082"/><path d="M60 214 q5.4 -36.0 0 -72.0" stroke="#8d6e63" stroke-width="6.3" fill="none"/><path d="M60 142.0 q-19.8 -16.2 -39.6 9.0" stroke="#2e7d32" stroke-width="6.3" fill="none" stroke-linecap="round"/><path d="M60 142.0 q19.8 -16.2 39.6 9.0" stroke="#2e7d32" stroke-width="6.3" fill="none" stroke-linecap="round"/><path d="M60 142.0 q-14.4 -16.2 -28.8 -5.4" stroke="#2e7d32" stroke-width="6.3" fill="none" stroke-linecap="round"/><path d="M60 142.0 q14.4 -16.2 28.8 -5.4" stroke="#2e7d32" stroke-width="6.3" fill="none" stroke-linecap="round"/><path d="M60 142.0 q-23.400000000000002 -16.2 -46.800000000000004 23.400000000000002" stroke="#2e7d32" stroke-width="6.3" fill="none" stroke-linecap="round"/><path d="M60 142.0 q23.400000000000002 -16.2 46.800000000000004 23.400000000000002" stroke="#2e7d32" stroke-width="6.3" fill="none" stroke-linecap="round"/><path d="M520 214 q5.4 -36.0 0 -72.0" stroke="#8d6e63" stroke-width="6.3" fill="none"/><path d="M520 142.0 q-19.8 -16.2 -39.6 9.0" stroke="#2e7d32" stroke-width="6.3" fill="none" stroke-linecap="round"/><path d="M520 142.0 q19.8 -16.2 39.6 9.0" stroke="#2e7d32" stroke-width="6.3" fill="none" stroke-linecap="round"/><path d="M520 142.0 q-14.4 -16.2 -28.8 -5.4" stroke="#2e7d32" stroke-width="6.3" fill="none" stroke-linecap="round"/><path d="M520 142.0 q14.4 -16.2 28.8 -5.4" stroke="#2e7d32" stroke-width="6.3" fill="none" stroke-linecap="round"/><path d="M520 142.0 q-23.400000000000002 -16.2 -46.800000000000004 23.400000000000002" stroke="#2e7d32" stroke-width="6.3" fill="none" stroke-linecap="round"/><path d="M520 142.0 q23.400000000000002 -16.2 46.800000000000004 23.400000000000002" stroke="#2e7d32" stroke-width="6.3" fill="none" stroke-linecap="round"/><rect x="0" y="220" width="600" height="80" fill="#37474f"/><rect x="0" y="214" width="600" height="6" fill="#90a4ae"/><rect x="10" y="257.0" width="40" height="6" rx="3" fill="#ffffff" opacity="0.85"/><rect x="90" y="257.0" width="40" height="6" rx="3" fill="#ffffff" opacity="0.85"/><rect x="170" y="257.0" width="40" height="6" rx="3" fill="#ffffff" opacity="0.85"/><rect x="250" y="257.0" width="40" height="6" rx="3" fill="#ffffff" opacity="0.85"/><rect x="330" y="257.0" width="40" height="6" rx="3" fill="#ffffff" opacity="0.85"/><rect x="410" y="257.0" width="40" height="6" rx="3" fill="#ffffff" opacity="0.85"/><rect x="490" y="257.0" width="40" height="6" rx="3" fill="#ffffff" opacity="0.85"/><rect x="570" y="257.0" width="40" height="6" rx="3" fill="#ffffff" opacity="0.85"/>
+<g transform="translate(150,160) scale(1.0)">
+  <ellipse cx="150" cy="134" rx="150" ry="8" fill="#000" opacity="0.18"/>
+  <rect x="0" y="0" width="300" height="110" rx="18" fill="#1565c0"/>
+  <rect x="0" y="62" width="300" height="18" fill="#f9b81b"/>
+  <text x="104" y="76" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" letter-spacing="2">SMIU POINT</text>
+  <rect x="18" y="16" width="32" height="36" rx="4" fill="url(#glass)"/><rect x="58" y="16" width="32" height="36" rx="4" fill="url(#glass)"/><rect x="98" y="16" width="32" height="36" rx="4" fill="url(#glass)"/><rect x="138" y="16" width="32" height="36" rx="4" fill="url(#glass)"/><rect x="178" y="16" width="32" height="36" rx="4" fill="url(#glass)"/>
+  <rect x="218" y="16" width="30" height="80" rx="4" fill="url(#glass)" stroke="#f9b81b" stroke-width="2"/>
+  <line x1="233" y1="18" x2="233" y2="94" stroke="#f9b81b" stroke-width="2"/>
+  <path d="M256 16 h28 q12 0 14 14 v30 h-42 z" fill="url(#glass)"/>
+  <rect x="288" y="84" width="10" height="8" rx="2" fill="#fff7c2"/>
+  <rect x="2" y="84" width="8" height="8" rx="2" fill="#e53935"/>
+  <rect x="0" y="96" width="300" height="14" rx="6" fill="#263238" opacity="0.85"/>
+  <g>
+    <circle cx="66" cy="110" r="21" fill="#212121"/><circle cx="66" cy="110" r="9" fill="#b0bec5"/>
+    <circle cx="240" cy="110" r="21" fill="#212121"/><circle cx="240" cy="110" r="9" fill="#b0bec5"/>
+  </g>
+</g></svg>

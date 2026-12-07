@@ -1,0 +1,146 @@
+/* =========================================================
+   SMIU Point Portal - Custom Styles
+   (loaded after Bootstrap, so these rules override it)
+   ========================================================= */
+
+/* ===== 1. General ===== */
+body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+section h2 {
+    border-left: 5px solid var(--bs-primary);
+    padding-left: 10px;
+}
+
+/* ===== 2. Hero section ===== */
+.hero {
+    background: linear-gradient(135deg, #0b3d91 0%, #1565c0 60%, #1e88e5 100%);
+    padding: 70px 0;
+}
+
+.hero-img {
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+}
+
+.hero-text {
+    max-width: 560px;
+}
+
+/* ===== Card images ===== */
+.route-img {
+    height: 170px;
+    object-fit: cover;   /* crop neatly instead of stretching */
+}
+
+.hero-info {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    padding: 10px;
+    font-weight: 500;
+}
+
+/* ===== 3. Route cards ===== */
+.route-card {
+    border: 2px solid transparent;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+/* Added by jQuery on mouseover */
+.route-card.hovered {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15) !important;
+    border-color: var(--bs-primary);
+}
+
+/* Added by jQuery when the student selects this route */
+.route-card.selected {
+    border-color: var(--bs-success);
+    background-color: var(--bs-success-bg-subtle);
+}
+
+/* Timings are hidden at first; jQuery slideToggle() shows them */
+.timing-box {
+    display: none;
+    background-color: var(--bs-tertiary-bg);
+    border-radius: 6px;
+    padding: 8px 10px;
+}
+
+/* ===== 4. Filter buttons ===== */
+.filter-btn.active {
+    color: #fff;
+}
+
+/* ===== 5. Summary card ===== */
+#mapLink {
+    display: none; /* shown only after a route is selected */
+}
+
+#totalFee {
+    font-size: 24px;
+}
+
+.stop-list {
+    padding-left: 20px;
+}
+
+/* ===== 6. Pass alert (hidden until valid form submission) ===== */
+#passAlert {
+    display: none;
+}
+
+/* ===== 7. Form error messages (red text under each input) ===== */
+.error-msg {
+    color: #dc3545;
+    font-size: 0.875rem;
+    margin-top: 4px;
+    min-height: 1em;
+}
+
+/* ===== 8. Footer ===== */
+.site-footer h6 {
+    color: #ffc107;
+}
+
+/* ===== 9. Dark mode tweaks (Bootstrap handles most of it) ===== */
+[data-bs-theme="dark"] .hero {
+    background: linear-gradient(135deg, #0a1a33 0%, #102a52 100%);
+}
+
+/* ===== 10. Responsive rules ===== */
+
+/* Desktop (992px and up): summary box stays visible while scrolling */
+@media (min-width: 992px) {
+    .summary-card {
+        position: sticky;
+        top: 80px;
+    }
+}
+
+/* Tablet (768px and below) */
+@media (max-width: 768px) {
+    .hero {
+        padding: 50px 0;
+    }
+}
+
+/* Phone (around 360px - 576px) */
+@media (max-width: 576px) {
+    .hero h1 {
+        font-size: 1.75rem;
+    }
+
+    .route-img {
+        height: 150px;
+    }
+
+    #findRouteBtn {
+        width: 100%;
+    }
+
+    .filter-btn {
+        flex: 1 1 45%; /* two filter buttons per row */
+    }
+}

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <!-- ===== Basic page setup ===== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMIU Point Portal | Bus Route & Pass Booking</title>
+
+    <!-- ===== Bootstrap 5.3.3 CSS (CDN) - must come FIRST ===== -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- ===== My own stylesheet - comes AFTER Bootstrap so it can override it ===== -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- =====================================================
+         1. NAVBAR (collapses into a hamburger menu on phones)
+         ===================================================== -->
+    <nav class="navbar navbar-expand-lg bg-primary sticky-top shadow-sm" data-bs-theme="dark">
+        <div class="container">
+            <!-- Brand name -->
+            <a class="navbar-brand fw-bold" href="#home">🚌 SMIU Point Portal</a>
+
+            <!-- Hamburger button (only visible on small screens) -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+                    aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Links that collapse -->
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#routes">Routes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#summary">My Pass</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <!-- Dark mode toggle (my extra feature) -->
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <button id="darkModeBtn" class="btn btn-light btn-sm" type="button">🌙 Dark Mode</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- =====================================================
+         2. HERO SECTION
+         ===================================================== -->
+    <header id="home" class="hero text-white">
+        <div class="container">
+            <div class="row align-items-center g-4">
+
+                <!-- Left column: text (centered on phone, left-aligned on desktop) -->
+                <div class="col-12 col-lg-6 text-center text-lg-start">
+                    <span class="badge text-bg-warning mb-3">Fall 2026 passes now open</span>
+                    <h1 class="display-5 fw-bold">SMIU Student Point Service</h1>
+                    <p class="lead hero-text mx-auto mx-lg-0">
+                        Safe and affordable shuttle buses for SMIU students from all over Karachi.
+                        Pick your route, check the timings and book your monthly pass online in two minutes.
+                    </p>
+                    <a href="#routes" id="findRouteBtn" class="btn btn-warning btn-lg fw-semibold px-4">Find Your Route</a>
+
+                    <!-- Quick info badges -->
+                    <div class="row g-2 mt-4">
+                        <div class="col-12 col-sm-4"><div class="hero-info">⏰ Pickup 6:30 AM</div></div>
+                        <div class="col-12 col-sm-4"><div class="hero-info">🏫 Return 3:30 PM</div></div>
+                        <div class="col-12 col-sm-4"><div class="hero-info">💳 Monthly Pass</div></div>
+                    </div>
+                </div>
+
+                <!-- Right column: hero image -->
+                <div class="col-12 col-lg-6">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR09RN2Wvqyuuk5rkm3K6puaX2Thv7gdsEnP0OBTDQOtw&s=10" class="img-fluid hero-img" onerror="this.onerror=null;this.src='images/hero-bus.svg';" alt="SMIU point bus driving through Karachi">
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <main class="container my-5">
+
+        <!-- =====================================================
+             3. DIGITAL BUS PASS ALERT (hidden until form is valid)
+             ===================================================== -->
+        <div id="passAlert" class="alert alert-success shadow-sm" role="alert">
+            <div class="d-flex justify-content-between align-items-start">
+                <h4 class="alert-heading mb-2">🎉 Your Digital Bus Pass is Ready!</h4>
+                <!-- Custom close button (jQuery fades the alert out) -->
+                <button type="button" id="closeAlertBtn" class="btn-close" aria-label="Close"></button>
+            </div>
+            <hr>
+            <div class="row g-2">
+                <div class="col-12 col-md-6"><strong>Pass ID:</strong> <span id="passId"></span></div>
+                <div class="col-12 col-md-6"><strong>Student:</strong> <span id="passName"></span></div>
+                <div class="col-12 col-md-6"><strong>Email:</strong> <span id="passEmail"></span></div>
+                <div class="col-12 col-md-6"><strong>Route:</strong> <span id="passRoute"></span></div>
+                <div class="col-12 col-md-6"><strong>Bus Type:</strong> <span id="passBusType"></span></div>
+                <div class="col-12 col-md-6"><strong>Monthly Fee:</strong> <span id="passFee"></span></div>
+            </div>
+            <p class="small mb-0 mt-3">Show this pass to the point driver on your first day.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- =====================================================
+                 4. ROUTES SECTION (search + filter + cards)
+                 ===================================================== -->
+            <section id="routes" class="col-12 col-lg-8">
+                <h2 class="fw-bold mb-3">Available Routes</h2>
+
+                <!-- Search bar -->
+                <div class="mb-3">
+                    <input type="text" id="searchInput" class="form-control"
+                           placeholder="Search by route name or stop (e.g. Hyderi, Boat Basin)">
+                </div>
+
+                <!-- Area filter buttons -->
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    <button type="button" class="btn btn-outline-primary btn-sm filter-btn active" data-area="all">All Routes</button>
+                    <button type="button" class="btn btn-outline-primary btn-sm filter-btn" data-area="Gulshan/Johar">Gulshan/Johar</button>
+                    <button type="button" class="btn btn-outline-primary btn-sm filter-btn" data-area="North Nazimabad">North Nazimabad</button>
+                    <button type="button" class="btn btn-outline-primary btn-sm filter-btn" data-area="Clifton/DHA">Clifton/DHA</button>
+                </div>
+
+                <!-- Route cards are added here by JavaScript (displayRoutes function) -->
+                <div id="routeContainer" class="row g-3"></div>
+            </section>
+
+            <!-- =====================================================
+                 5. SELECTED PASS SUMMARY
+                 ===================================================== -->
+            <section id="summary" class="col-12 col-lg-4">
+                <div class="card summary-card shadow-sm">
+                    <div class="card-body">
+                        <h3 class="h4 fw-bold mb-3">Selected Pass Summary</h3>
+
+                        <!-- Shown when no route is selected -->
+                        <p id="noRouteMsg" class="text-body-secondary">No route selected yet. Click "Select Route" on any card.</p>
+
+                        <!-- Route details are appended here with jQuery .append() -->
+                        <div id="summaryDetails"></div>
+
+                        <!-- Map link: href is set with jQuery .attr() -->
+                        <a id="mapLink" href="#" class="small mb-3">📍 View starting point on map</a>
+
+                        <!-- AC upgrade option -->
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="acUpgrade" disabled>
+                            <label class="form-check-label" for="acUpgrade">AC Bus Upgrade (+Rs. 1,500)</label>
+                        </div>
+
+                        <!-- Live total -->
+                        <p class="mb-3">Total Monthly Fee:<br><span id="totalFee" class="fw-bold text-success">Rs. 0</span></p>
+
+                        <!-- Buttons -->
+                        <div class="d-grid gap-2">
+                            <button id="confirmBtn" class="btn btn-success" type="button"
+                                    data-bs-toggle="modal" data-bs-target="#passModal" disabled>Confirm Pass</button>
+                            <button id="clearBtn" class="btn btn-outline-danger" type="button">Clear Selection</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- =====================================================
+         6. MODAL: STUDENT PASS REGISTRATION FORM
+         ===================================================== -->
+    <div class="modal fade" id="passModal" tabindex="-1" aria-labelledby="passModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="passModalLabel">Student Pass Registration</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <!-- novalidate turns off the browser's own popups so MY validation runs -->
+                <form id="passForm" novalidate>
+                    <div class="modal-body">
+                        <p class="small text-body-secondary">Booking for: <strong id="modalRouteName">-</strong></p>
+
+                        <!-- Student name -->
+                        <div class="mb-3">
+                            <label for="studentName" class="form-label">Student Name</label>
+                            <input type="text" id="studentName" class="form-control" placeholder="e.g. Ali Ahmed">
+                            <div id="studentNameError" class="error-msg"></div>
+                        </div>
+
+                        <!-- SMIU email -->
+                        <div class="mb-3">
+                            <label for="studentEmail" class="form-label">SMIU Email</label>
+                            <input type="email" id="studentEmail" class="form-control" placeholder="yourname@smiu.edu.pk">
+                            <div id="studentEmailError" class="error-msg"></div>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-3">
+                            <label for="studentPassword" class="form-label">Password</label>
+                            <input type="password" id="studentPassword" class="form-control" placeholder="At least 6 characters">
+                            <div id="studentPasswordError" class="error-msg"></div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Generate Pass</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         7. FOOTER
+         ===================================================== -->
+    <footer id="contact" class="site-footer bg-dark text-light py-4">
+        <div class="container">
+            <div class="row g-3 text-center text-md-start">
+                <div class="col-12 col-md-4">
+                    <h6 class="fw-bold">SMIU Point Portal</h6>
+                    <p class="small mb-0">Student shuttle service of Sindh Madressatul Islam University, Karachi.</p>
+                </div>
+                <div class="col-12 col-md-4">
+                    <h6 class="fw-bold">Contact</h6>
+                    <p class="small mb-0">Transport Office, SMIU Campus<br>transport@smiu.edu.pk</p>
+                </div>
+                <div class="col-12 col-md-4">
+                    <h6 class="fw-bold">Lab Task</h6>
+                    <p class="small mb-0">Made by Farhan | BSE-24S-045 | SE 6A</p>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <p class="text-center small mb-0">&copy; 2026 SMIU Point Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ===== jQuery 3.7.1 (CDN) - loaded before my script ===== -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- ===== Bootstrap 5.3.3 JS bundle (needed for navbar collapse + modal) ===== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ===== My own JavaScript - always last ===== -->
+    <script src="js/script.js"></script>
+</body>
+</html>
